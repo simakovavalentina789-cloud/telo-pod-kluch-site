@@ -4,7 +4,7 @@
 
 - Основная страница: `index.html`
 - Автоматическое развёртывание: `.github/workflows/pages.yml`
-- Публичный предпросмотр после успешного GitHub Pages deployment: https://simakovavalentina789-cloud.github.io/telo-pod-kluch-site/
+- Основной адрес сайта: https://telopodkluch.ru/
 
 Сайт — демонстрационная версия. Приложение и его клиентский запуск разрабатываются отдельно. Цены и продажи не активированы.
 

@@ -37,6 +37,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
           cp app.html _site/app.html
+          cp threads-privacy.html _site/threads-privacy.html
           cp robots.txt sitemap.xml _site/
           test -s _site/app.html
           grep -q 'data:image/webp;base64,UklGRpIc' _site/app.html
@@ -106,6 +107,7 @@ jobs:
           checks = {
               "": b"Telo",
               "app.html": b"<!doctype html>",
+              "threads-privacy.html": b"<!doctype html>",
               "assets/hero-01-fish.webp": b"RIFF",
               "assets/hero-02-steak.webp": b"RIFF",
               "assets/food-v60/apple-crumble.webp": b"RIFF",
@@ -123,6 +125,8 @@ jobs:
                           if relative == "app.html":
                               assert b'lang="ru"' in data and b'700' in data and b'food-v52/dessert-mousse.webp' in data, "Missing dedicated app story"
                               assert b'data:image/webp;base64,UklGRpIc' in data, "Founder portrait is not updated in deployed HTML"
+                          elif relative == "threads-privacy.html":
+                              assert b'id="data-deletion"' in data and b'https://t.me/Valysha_Schaste' in data, "Missing privacy contact or deletion instructions"
                           elif relative:
                               assert data[:4] == magic and data[8:12] == b"WEBP", "Not a valid WebP header"
                           else:
